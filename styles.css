@@ -1,0 +1,289 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 25px 15px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    box-shadow: 0 4px 15px rgba(101, 73, 210, 0.6);
+    animation: fadeSlideDown 1.8s ease forwards;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 1.3rem;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+@keyframes fadeSlideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Carousel Container */
+.carousel-container {
+    position: relative;
+    width: 90%;
+    max-width: 720px;
+    margin: 40px auto 60px auto;
+    background: #16213e;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(37, 117, 252, 0.7);
+    overflow: hidden;
+    animation: fadeInScale 1.5s ease forwards;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.carousel {
+  position: relative;
+  width: 90%;
+  max-width: 700px;
+  height: 320px;
+  margin: 40px auto 60px;
+  background: #16213e;
+  overflow: hidden;
+}
+
+.menu-day-card {
+  display: none;
+  padding: 30px 25px;
+  color: #f0f0f5;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(74, 94, 255, 0.4);
+  background: linear-gradient(135deg, #6a11cb, #000000cc);
+  user-select: none;
+}
+
+.menu-day-card.active {
+  display: block;
+}
+
+.menu-day-card h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 10px rgba(48, 51, 107, 0.8);
+}
+
+.menu-day-card ul {
+  list-style-type: none;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.menu-day-card li {
+  margin-bottom: 12px;
+  padding-left: 15px;
+  position: relative;
+}
+
+.menu-day-card li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #6a11cb;
+  font-size: 1.5rem;
+  top: 0;
+}
+
+/* Buttons */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(106, 17, 203, 0.85);
+  border: none;
+  color: white;
+  font-size: 2.8rem;
+  padding: 12px 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 6px 16px rgba(106, 17, 203, 0.6);
+  z-index: 10;
+  filter: drop-shadow(0 0 3px rgba(106, 17, 203, 0.7));
+}
+
+.carousel-btn:hover {
+  background-color: #3f00ff;
+  transform: scale(1.1);
+}
+
+.prev {
+  left: 15px;
+}
+
+.next {
+  right: 15px;
+}
+
+/* Review stars styling */
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse; /* keeps 5 on the left, 1 on the right */
+  justify-content: center;    /* centers stars horizontally */
+  gap: 0.3rem;                /* optional: add spacing between stars */
+}
+
+.star-rating input {
+  display: none; /* hide radio buttons */
+}
+
+.star-rating label {
+  font-size: 2rem;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.star-rating input:checked ~ label {
+  color: gold;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #ffc107;
+}
+
+/* Review Section */
+.review-section {
+  background: linear-gradient(135deg, #434343, #000000);
+  color: #d1d1e9;
+  padding: 28px 35px;
+  margin: 0 auto 50px auto;
+  width: 85%;
+  max-width: 680px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(48, 48, 48, 0.8);
+  user-select: text;
+}
+
+.review-section h2 {
+  color: #9370db;
+  font-size: 2.4rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+form label {
+  display: block;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+form textarea {
+  width: 90%;
+  max-width: 580px;
+  padding: 12px 15px;
+  margin: 0 auto 20px auto;
+  font-size: 1.1rem;
+  border: 2px solid #5a3eeb;
+  border-radius: 8px;
+  background: #2a2a41;
+  color: #e0e0e0;
+  resize: vertical;
+  display: block;
+}
+
+form button {
+  display: block;
+  margin: 0 auto;
+  padding: 14px 35px;
+  background-color: #6a11cb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 9px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: background-color 0.4s ease;
+}
+
+form button:hover {
+  background-color: #3f00ff;
+  box-shadow: 0 0 12px #9370dbcc;
+}
+
+/* Reviews list */
+#reviews-list {
+  margin-top: 28px;
+  max-height: 260px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #6a11cb transparent;
+}
+
+#reviews-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+#reviews-list::-webkit-scrollbar-thumb {
+  background-color: #6a11cb;
+  border-radius: 6px;
+}
+
+.review {
+  background-color: #2f2f5f;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border-left: 6px solid #9370db;
+  box-shadow: 0 4px 12px rgba(147, 112, 219, 0.5);
+  border-radius: 8px;
+  word-wrap: break-word;
+}
+
+.review p {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.review p strong {
+  color: #cfcfff;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #121123;
+  color: #7777aa;
+  font-size: 1rem;
+  letter-spacing: 1.2px;
+  user-select: none;
+}

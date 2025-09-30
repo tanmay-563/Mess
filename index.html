@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mess Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <header>
+        <h1>Mess Management System</h1>
+        <p>Your daily meal menu & food reviews</p>
+    </header>
+
+    <section class="carousel-container">
+        <div class="carousel" id="menu-carousel">
+            <!-- Cards injected by JS -->
+        </div>
+        <button class="carousel-btn prev" id="prevBtn">&#10094;</button>
+        <button class="carousel-btn next" id="nextBtn">&#10095;</button>
+    </section>
+
+    <section class="review-section">
+        <h2>Give your review</h2>
+        <form id="review-form">
+  <label for="meal-rating">Meal Rating:</label>
+  <div class="star-rating">
+    <input type="radio" id="star1" name="rating" value="5" /><label for="star1">★</label>
+    <input type="radio" id="star2" name="rating" value="4" /><label for="star2">★</label>
+    <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
+    <input type="radio" id="star4" name="rating" value="2" /><label for="star4">★</label>
+    <input type="radio" id="star5" name="rating" value="1" /><label for="star5">★</label>
+  </div>
+  <label for="review-text">Your Review:</label>
+  <textarea id="review-text" rows="4" required></textarea>
+  <button type="submit">Submit Review</button>
+</form>
+
+
+        <h3>Latest Reviews:</h3>
+        <div id="reviews-list"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Mess Management System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
